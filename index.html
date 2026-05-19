@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Danger: Angry Girlfriend 😭💜</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      overflow-x:hidden;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,#220033,#4b0082,#7a00cc);
+      color:white;
+      min-height:100vh;
+      position:relative;
+    }
+
+    /* Floating Emojis */
+
+    .emoji{
+      position:fixed;
+      bottom:-50px;
+      animation:floatUp linear infinite;
+      opacity:0.8;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    @keyframes floatUp{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+      }
+
+      10%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    /* Main Card */
+
+    .container{
+      position:relative;
+      z-index:5;
+      width:92%;
+      max-width:850px;
+      margin:40px auto;
+      padding:30px;
+      border-radius:35px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:0 0 40px rgba(255,0,255,0.25);
+      animation:fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    h1{
+      text-align:center;
+      font-family:'Fredoka',sans-serif;
+      font-size:3rem;
+      color:#ffd6ff;
+      margin-bottom:15px;
+      text-shadow:0 0 20px #ff66ff;
+      animation:shake 3s infinite;
+    }
+
+    @keyframes shake{
+      0%,100%{
+        transform:rotate(0deg);
+      }
+      25%{
+        transform:rotate(1deg);
+      }
+      75%{
+        transform:rotate(-1deg);
+      }
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#f7dfff;
+      margin-bottom:30px;
+      font-size:1.1rem;
+    }
+
+    /* Funny Cards */
+
+    .card{
+      background:rgba(255,255,255,0.08);
+      border-radius:25px;
+      padding:22px;
+      margin-bottom:22px;
+      transition:0.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card:hover{
+      transform:scale(1.03);
+      background:rgba(255,255,255,0.12);
+    }
+
+    .card h2{
+      color:#ffb3ff;
+      margin-bottom:10px;
+    }
+
+    .card p{
+      line-height:1.8;
+      color:#fff4ff;
+    }
+
+    /* Danger Sticker */
+
+    .sticker{
+      position:absolute;
+      top:15px;
+      right:15px;
+      background:#ff4d6d;
+      padding:8px 15px;
+      border-radius:30px;
+      font-size:0.8rem;
+      font-weight:bold;
+      animation:pulse 1.5s infinite;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.08);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    /* Buttons */
+
+    .btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:50px;
+      margin-top:15px;
+      cursor:pointer;
+      font-size:1rem;
+      font-weight:bold;
+      color:white;
+      background:linear-gradient(45deg,#ff4fd8,#b84dff);
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(255,0,255,0.4);
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+    }
+
+    /* Popup */
+
+    .popup{
+      display:none;
+      margin-top:18px;
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.1);
+      animation:pop 0.6s ease;
+      text-align:center;
+      line-height:1.8;
+    }
+
+    @keyframes pop{
+      from{
+        transform:scale(0.5);
+        opacity:0;
+      }
+
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    /* Fake Loading */
+
+    .loading{
+      width:100%;
+      height:22px;
+      background:rgba(255,255,255,0.1);
+      border-radius:50px;
+      overflow:hidden;
+      margin-top:15px;
+    }
+
+    .bar{
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg,#ff66ff,#ffb3ff);
+      animation:load 5s infinite;
+    }
+
+    @keyframes load{
+      0%{
+        width:0%;
+      }
+
+      100%{
+        width:100%;
+      }
+    }
+
+    /* Footer */
+
+    .footer{
+      text-align:center;
+      margin-top:30px;
+      font-size:1.4rem;
+      color:#ffd6ff;
+      animation:glow 2s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px #ff66ff;
+      }
+
+      to{
+        text-shadow:0 0 25px #ffd6ff;
+      }
+    }
+
+    /* Mobile */
+
+    @media(max-width:768px){
+
+      h1{
+        font-size:2.2rem;
+      }
+
+      .container{
+        padding:20px;
+      }
+
+      .card p{
+        font-size:0.95rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<script>
+
+  /* Floating Emojis */
+
+  const emojis=["😡","💜","😭","🎀","😚","💖","⚠️"];
+
+  for(let i=0;i<70;i++){
+
+    let emoji=document.createElement("div");
+
+    emoji.className="emoji";
+    emoji.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+    emoji.style.left=Math.random()*100+"vw";
+    emoji.style.fontSize=(Math.random()*20+15)+"px";
+
+    emoji.style.animationDuration=(Math.random()*8+6)+"s";
+    emoji.style.animationDelay=Math.random()*5+"s";
+
+    document.body.appendChild(emoji);
+  }
+
+  /* Popup Toggle */
+
+  function showPopup(id){
+
+    let popup=document.getElementById(id);
+
+    if(popup.style.display==="block"){
+      popup.style.display="none";
+    }else{
+      popup.style.display="block";
+    }
+  }
+
+</script>
+
+<div class="container">
+
+  <h1>⚠️ Angry Girlfriend Alert ⚠️</h1>
+
+  <div class="subtitle">
+    Official survival guide for dealing with Bhavumaa when she is angry 😭💜
+  </div>
+
+  <div class="card">
+
+    <div class="sticker">DANGER 😭</div>
+
+    <h2>😡 Current Mood Detector</h2>
+
+    <p>
+      Girlfriend Anger Level:
+    </p>
+
+    <div class="loading">
+      <div class="bar"></div>
+    </div>
+
+    <p style="margin-top:10px;">
+      Status: RUN 🏃‍♂️💨
+    </p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>🫠 Things I Did Wrong</h2>
+
+    <p>
+      ✔️ Replied late  
+      ✔️ Said "okay" instead of "awwww"  
+      ✔️ Forgot one tinyyy detail from 8 months ago 😭  
+      ✔️ Breathed incorrectly probably 💀
+    </p>
+
+    <button class="btn" onclick="showPopup('popup1')">
+      Open Apology Letter 💌
+    </button>
+
+    <div class="popup" id="popup1">
+      Dear Bhavumaa 😭💜<br>
+      I am innocent... probably... maybe... okay sorryyyy 😭
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>🍫 Emergency Peace Offering</h2>
+
+    <p>
+      To stop girlfriend anger immediately,
+      please provide:
+    </p>
+
+    <p style="margin-top:10px;">
+      🍫 Chocolate<br>
+      🧋 Bubble Tea<br>
+      🫂 100 Hugs<br>
+      😚 Unlimited Attention
+    </p>
+
+    <button class="btn" onclick="showPopup('popup2')">
+      Send Virtual Hug 🫂
+    </button>
+
+    <div class="popup" id="popup2">
+      🫂 Hug sent successfully 💜<br>
+      Anger reduced by 0.0001% 😭
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>😚 Cute Truth Machine</h2>
+
+    <p>
+      Scanning relationship...
+    </p>
+
+    <div class="loading">
+      <div class="bar"></div>
+    </div>
+
+    <button class="btn" onclick="showPopup('popup3')">
+      Show Final Result 💜
+    </button>
+
+    <div class="popup" id="popup3">
+      RESULT FOUND 💖<br><br>
+      She acts angry 😡<br>
+      but secretly loves her ibbumaaa too much 😚💜
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>💍 Permanent Relationship Contract</h2>
+
+    <p>
+      You cannot leave this relationship ❌<br>
+      because you are permanently trapped with your annoying ibbumaaa 😂💜
+    </p>
+
+    <button class="btn" onclick="showPopup('popup4')">
+      Accept Lifetime Subscription 💍
+    </button>
+
+    <div class="popup" id="popup4">
+      Subscription Activated ♾️💜<br>
+      Side effects include:
+      too much love,
+      random fights,
+      clinginess,
+      and unlimited kisses 😚
+    </div>
+
+  </div>
+
+  <div class="footer">
+    💜 Ibbumaaa Loves His Angry Bird Forever 😭😚💜
+  </div>
+
+</div>
+
+</body>
+</html>
